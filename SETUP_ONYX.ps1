@@ -15,15 +15,20 @@ function Refresh-Path {
 
 function Find-Python {
     Refresh-Path
+    $known = Join-Path $env:LOCALAPPDATA "Programs\Python\Python312\python.exe"
+    if (Test-Path $known) {
+        try {
+            & $known -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 10) else 1)" *> $null
+            if ($LASTEXITCODE -eq 0) { return $known }
+        } catch {}
+    }
     $cmd = Get-Command python.exe -ErrorAction SilentlyContinue
     if ($cmd) {
         try {
-            & $cmd.Source --version *> $null
+            & $cmd.Source -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 10) else 1)" *> $null
             if ($LASTEXITCODE -eq 0) { return $cmd.Source }
         } catch {}
     }
-    $known = Join-Path $env:LOCALAPPDATA "Programs\Python\Python312\python.exe"
-    if (Test-Path $known) { return $known }
     return $null
 }
 
