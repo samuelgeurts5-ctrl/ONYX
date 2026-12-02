@@ -46,8 +46,6 @@ def ask_onyx(host: str, model: str, history: list[dict]) -> str:
     return payload.get("message", {}).get("content", "").strip() or "The model returned an empty response."
 
 
-st.set_page_config(page_title="ONYX", page_icon="◆", layout="wide")
-
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
