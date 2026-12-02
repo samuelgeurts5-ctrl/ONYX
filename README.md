@@ -4,22 +4,19 @@ ONYX is a local AI chat app. It runs Qwen 2.5 3B on your computer through Ollama
 
 ## Easiest way to start (Windows)
 
-1. Download this repository using the green **Code** button on GitHub, then **Download ZIP**.
+1. Download this repository using the green **Code** button on GitHub, then choose **Download ZIP**.
 2. Extract the ZIP folder.
-3. Install **Python 3.10+** from https://www.python.org/downloads/ (during setup, check **Add Python to PATH**).
-4. Install **Ollama** from https://ollama.com/download.
-5. Open the extracted ONYX folder and double-click **START_ONYX.bat**.
-6. The first launch installs ONYX's Python packages and downloads the AI model. This can take several minutes. Later launches are faster.
-7. Your browser opens ONYX. Keep the black launcher window open while using it.
+3. Double-click **START_ONYX.bat**.
+4. ONYX automatically checks for Python and Ollama, installs anything missing, prepares its own Python environment, downloads the AI model, and starts the chat app.
+5. Your browser opens ONYX. Keep the launcher window open while using it.
 
-You only need to install Python and Ollama once. The launcher handles the rest.
+**First-time setup needs an internet connection** and can take a while because the AI model is several gigabytes. Windows may show a security confirmation for downloaded software. You do not need to install Python or Ollama manually.
 
 ## macOS
 
-1. Install Python 3 and Ollama from the links above.
-2. Open the ONYX folder in Finder.
-3. Open Terminal in the ONYX folder and run `bash START_ONYX.command`.
-4. The first launch installs dependencies and downloads the model.
+The macOS launcher is available as **START_ONYX.command**, but currently requires Python 3 and Ollama to be installed first. Then open Terminal in the ONYX folder and run:
+
+\`bash START_ONYX.command\`
 
 ## What ONYX includes
 
@@ -31,9 +28,9 @@ You only need to install Python and Ollama once. The launcher handles the rest.
 
 ## Troubleshooting
 
-- **Python not found:** install Python 3.10+ and enable **Add Python to PATH**, then reopen the launcher.
-- **Ollama not found:** install Ollama, open it once, and retry.
-- **Ollama won't start:** open the Ollama desktop app, wait for it to finish starting, then run the launcher again.
+- **Setup says Python could not be installed:** check your internet connection, then run **START_ONYX.bat** again.
+- **Ollama could not be found:** restart Windows and run the launcher again.
+- **Ollama won't start:** restart Windows and retry.
 - **First startup is slow:** the model download is several gigabytes and only happens once.
 - **Browser page does not open:** leave the launcher window running and open http://localhost:8501 manually.
 
@@ -41,6 +38,7 @@ You only need to install Python and Ollama once. The launcher handles the rest.
 
 - [x] Local chat application
 - [x] Ollama model connection
-- [x] One-click startup scripts for Windows and macOS
+- [x] Automatic Windows setup and startup
+- [x] macOS startup script (manual prerequisites)
 - [ ] Persistent chat history
 - [ ] Dataset management and fine-tuning (planned for later)
