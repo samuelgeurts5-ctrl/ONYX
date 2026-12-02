@@ -18,7 +18,7 @@ You only need to install Python and Ollama once. The launcher handles the rest.
 
 1. Install Python 3 and Ollama from the links above.
 2. Open the ONYX folder in Finder.
-3. Right-click `START_ONYX.command`, choose **Open**, and confirm if macOS asks.
+3. Open Terminal in the ONYX folder and run `bash START_ONYX.command`.
 4. The first launch installs dependencies and downloads the model.
 
 ## What ONYX includes
