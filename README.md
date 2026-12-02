@@ -1,104 +1,46 @@
 # ONYX
 
-ONYX is a local-first AI chat application. It uses [Ollama](https://ollama.com/) to run an open model on your own computer and provides a simple chat interface.
+ONYX is a local AI chat app. It runs Qwen 2.5 3B on your computer through Ollama. Your model runs locally; the model weights are downloaded to your computer, not stored in this repository.
 
-## What is included
+## Easiest way to start (Windows)
 
-- Local model connection through Ollama's local API
-- Chat history for the current browser session
-- Model picker populated from models installed in Ollama
-- Clear conversation control
-- No model training or dataset upload pipeline yet
-- No external AI API key required
+1. Download this repository using the green **Code** button on GitHub, then **Download ZIP**.
+2. Extract the ZIP folder.
+3. Install **Python 3.10+** from https://www.python.org/downloads/ (during setup, check **Add Python to PATH**).
+4. Install **Ollama** from https://ollama.com/download.
+5. Open the extracted ONYX folder and double-click **START_ONYX.bat**.
+6. The first launch installs ONYX's Python packages and downloads the AI model. This can take several minutes. Later launches are faster.
+7. Your browser opens ONYX. Keep the black launcher window open while using it.
 
-ONYX is a chat interface, not an autonomous computer or network operator. Its cybersecurity guidance is limited to defensive, authorized learning and secure coding.
+You only need to install Python and Ollama once. The launcher handles the rest.
 
-## Requirements
+## macOS
 
-- Python 3.10 or newer
-- [Ollama](https://ollama.com/download) installed and running
-- Enough memory for the model you choose
+1. Install Python 3 and Ollama from the links above.
+2. Open the ONYX folder in Finder.
+3. Right-click `START_ONYX.command`, choose **Open**, and confirm if macOS asks.
+4. The first launch installs dependencies and downloads the model.
 
-## Quick start
+## What ONYX includes
 
-### 1. Install and start Ollama
+- Chat interface
+- Local model discovery and selection
+- Ollama integration
+- A clear-conversation button
+- Defensive cybersecurity and general assistant system prompt
 
-Install Ollama for your operating system, then open it so its local service is running.
+## Troubleshooting
 
-### 2. Download a starter model
-
-In a terminal:
-
-```bash
-ollama pull qwen2.5:3b
-```
-
-This downloads the model to your computer. Model files are not stored in this Git repository.
-
-### 3. Install ONYX dependencies
-
-Clone the repository, open a terminal in its folder, and run:
-
-```bash
-python -m venv .venv
-```
-
-Activate the environment:
-
-**Windows PowerShell**
-```powershell
-.venv\\Scripts\\Activate.ps1
-```
-
-**macOS / Linux**
-```bash
-source .venv/bin/activate
-```
-
-Install packages:
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Launch ONYX
-
-```bash
-streamlit run app.py
-```
-
-Your browser should open the ONYX chat interface. Ollama normally listens at `http://localhost:11434`.
-
-## Configuration
-
-Set `OLLAMA_HOST` if Ollama is running at a different local address. Set `ONYX_MODEL` to choose the preferred default model.
-
-**Windows PowerShell**
-```powershell
-$env:ONYX_MODEL = "qwen2.5:3b"
-$env:OLLAMA_HOST = "http://localhost:11434"
-streamlit run app.py
-```
-
-**macOS / Linux**
-```bash
-export ONYX_MODEL="qwen2.5:3b"
-export OLLAMA_HOST="http://localhost:11434"
-streamlit run app.py
-```
-
-You can also install other Ollama-compatible models and select them in the sidebar.
-
-## Privacy and safety notes
-
-- Prompts are sent to the Ollama service configured in the sidebar. With the default address, that service runs on your own computer.
-- Do not expose the Ollama service or Streamlit app to the public internet without understanding and configuring appropriate security controls.
-- ONYX is designed for learning and defensive work. Only test systems you own or have explicit permission to assess.
+- **Python not found:** install Python 3.10+ and enable **Add Python to PATH**, then reopen the launcher.
+- **Ollama not found:** install Ollama, open it once, and retry.
+- **Ollama won't start:** open the Ollama desktop app, wait for it to finish starting, then run the launcher again.
+- **First startup is slow:** the model download is several gigabytes and only happens once.
+- **Browser page does not open:** leave the launcher window running and open http://localhost:8501 manually.
 
 ## Project status
 
-- [x] Initial local chat interface
-- [x] Ollama model discovery and chat API integration
-- [ ] Conversation export
-- [ ] Persistent local chat history
-- [ ] Dataset management and fine-tuning (to be planned later)
+- [x] Local chat application
+- [x] Ollama model connection
+- [x] One-click startup scripts for Windows and macOS
+- [ ] Persistent chat history
+- [ ] Dataset management and fine-tuning (planned for later)
